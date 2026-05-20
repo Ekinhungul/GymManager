@@ -54,6 +54,26 @@ public class MemberRepository extends BaseRepository implements CrudRepository<M
         close(conn, stmt);
     }
 
+    public Member findById(int id) throws SQLException {
+        String sql = "SELECT * FROM members WHERE id = ?";
+        Connection conn = getConnection();
+        PreparedStatement stmt = conn.prepareStatement(sql);
+        stmt.setInt(1, id);
+        ResultSet rs = stmt.executeQuery();
+        Member member = null;
+        if (rs.next()) {
+            member = new Member();
+            member.setId(rs.getInt("id"));
+            member.setName(rs.getString("name"));
+            member.setPhone(rs.getString("phone"));
+            member.setPackageId(rs.getInt("package_id"));
+            member.setTrainerId(rs.getInt("trainer_id"));
+            member.setStartDate(rs.getString("start_date"));
+        }
+        close(conn, stmt, rs);
+        return member;
+    }
+
     public List<Member> findByName(String name) throws SQLException {
         String sql = "SELECT * FROM members WHERE name LIKE ?";
         List<Member> list = new ArrayList<>();

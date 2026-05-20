@@ -39,6 +39,24 @@ public class PackageRepository extends BaseRepository implements CrudRepository<
         return list;
     }
 
+    public Package findById(int id) throws SQLException {
+        String sql = "SELECT * FROM packages WHERE id = ?";
+        Connection conn = getConnection();
+        PreparedStatement stmt = conn.prepareStatement(sql);
+        stmt.setInt(1, id);
+        ResultSet rs = stmt.executeQuery();
+        Package pkg = null;
+        if (rs.next()) {
+            pkg = new Package();
+            pkg.setId(rs.getInt("id"));
+            pkg.setName(rs.getString("name"));
+            pkg.setDurationDays(rs.getInt("duration_days"));
+            pkg.setPrice(rs.getDouble("price"));
+        }
+        close(conn, stmt, rs);
+        return pkg;
+    }
+
     @Override
     public void deleteById(int id) throws SQLException {
         String sql = "DELETE FROM packages WHERE id = ?";

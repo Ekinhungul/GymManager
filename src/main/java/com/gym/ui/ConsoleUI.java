@@ -163,6 +163,7 @@ public class ConsoleUI {
         System.out.println("4. Uye Ara (isimle)");
         System.out.println("5. Detayli Uye Listesi");
         System.out.println("6. Suresi Dolmus Uyeler");
+        System.out.println("7. Uye Guncelle");
         System.out.println("0. Geri");
         System.out.print("Seciminiz: ");
 
@@ -171,6 +172,14 @@ public class ConsoleUI {
 
         switch (secim) {
             case 1:
+                System.out.println("\nMevcut paketler:");
+                for (Package p : packageService.getAllPackages()) {
+                    System.out.println("  ID:" + p.getId() + " - " + p.getName() + " (" + p.getPrice() + " TL)");
+                }
+                System.out.println("Mevcut antrenorler:");
+                for (Trainer t : trainerService.getAllTrainers()) {
+                    System.out.println("  ID:" + t.getId() + " - " + t.getName() + " (" + t.getSpecialty() + ")");
+                }
                 System.out.print("Uye adi: ");
                 String name = scanner.nextLine();
                 System.out.print("Telefon: ");
@@ -225,6 +234,31 @@ public class ConsoleUI {
             case 6:
                 memberService.showExpiredMembers();
                 break;
+            case 7:
+                System.out.print("Guncellenecek uye ID: ");
+                int updateId = scanner.nextInt();
+                scanner.nextLine();
+                System.out.println("\nMevcut paketler:");
+                for (Package p : packageService.getAllPackages()) {
+                    System.out.println("  ID:" + p.getId() + " - " + p.getName());
+                }
+                System.out.println("Mevcut antrenorler:");
+                for (Trainer t : trainerService.getAllTrainers()) {
+                    System.out.println("  ID:" + t.getId() + " - " + t.getName());
+                }
+                System.out.print("Yeni ad: ");
+                String newName = scanner.nextLine();
+                System.out.print("Yeni telefon: ");
+                String newPhone = scanner.nextLine();
+                System.out.print("Yeni paket ID: ");
+                int newPackageId = scanner.nextInt();
+                System.out.print("Yeni antrenor ID: ");
+                int newTrainerId = scanner.nextInt();
+                scanner.nextLine();
+                System.out.print("Yeni baslangic tarihi (gg/aa/yyyy): ");
+                String newStartDate = scanner.nextLine();
+                memberService.updateMember(updateId, newName, newPhone, newPackageId, newTrainerId, newStartDate);
+                break;
             case 0:
                 break;
         }
@@ -243,6 +277,10 @@ public class ConsoleUI {
 
         switch (secim) {
             case 1:
+                System.out.println("\nMevcut uyeler:");
+                for (Member m : memberService.getAllMembers()) {
+                    System.out.println("  ID:" + m.getId() + " - " + m.getName());
+                }
                 System.out.print("Uye ID: ");
                 int memberId = scanner.nextInt();
                 System.out.print("Tutar (TL): ");

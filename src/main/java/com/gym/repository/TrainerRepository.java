@@ -49,6 +49,24 @@ public class TrainerRepository extends BaseRepository implements CrudRepository<
         close(conn, stmt);
     }
 
+    public Trainer findById(int id) throws SQLException {
+        String sql = "SELECT * FROM trainers WHERE id = ?";
+        Connection conn = getConnection();
+        PreparedStatement stmt = conn.prepareStatement(sql);
+        stmt.setInt(1, id);
+        ResultSet rs = stmt.executeQuery();
+        Trainer trainer = null;
+        if (rs.next()) {
+            trainer = new Trainer();
+            trainer.setId(rs.getInt("id"));
+            trainer.setName(rs.getString("name"));
+            trainer.setPhone(rs.getString("phone"));
+            trainer.setSpecialty(rs.getString("specialty"));
+        }
+        close(conn, stmt, rs);
+        return trainer;
+    }
+
     public void update(Trainer trainer) throws SQLException {
         String sql = "UPDATE trainers SET name = ?, phone = ?, specialty = ? WHERE id = ?";
         Connection conn = getConnection();
